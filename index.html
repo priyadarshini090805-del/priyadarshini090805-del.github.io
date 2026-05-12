@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Priya · AI Product Manager & Prompt Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============================================
+     EDITORIAL AUBERGINE — Distinctive palette
+     ============================================ */
+  :root {
+    --cream:        #FAF6F0;
+    --cream-deep:   #F2EBE0;
+    --ivory:        #FBFAF6;
+    --aubergine:    #3B2A4F;
+    --aubergine-d:  #1F1330;
+    --aubergine-l:  #5C4470;
+    --brass:        #B08D57;
+    --brass-l:      #D4B783;
+    --brass-d:      #8E6F3F;
+    --mist:         #EDE8F0;
+    --mist-d:       #D9D0E0;
+    --ink:          #1A1620;
+    --muted:        #6B5E73;
+    --line:         #E5DDD0;
+    --shadow:       0 30px 60px -20px rgba(31, 19, 48, 0.18);
+    --shadow-sm:    0 10px 30px -10px rgba(31, 19, 48, 0.12);
+    --ease:         cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-out:     cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  [data-theme="dark"] {
+    --cream:        #1A1320;
+    --cream-deep:   #211827;
+    --ivory:        #221A2A;
+    --aubergine:    #E8D9F0;
+    --aubergine-d:  #FAF6F0;
+    --aubergine-l:  #BFA9CC;
+    --brass:        #D4B783;
+    --brass-l:      #E8D2A0;
+    --brass-d:      #B08D57;
+    --mist:         #2D2138;
+    --mist-d:       #3D2E4A;
+    --ink:          #F5EEF8;
+    --muted:        #A89CB0;
+    --line:         #3A2C44;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+    transition: background 0.4s var(--ease), color 0.4s var(--ease);
+    cursor: none;
+  }
+  ::selection { background: var(--aubergine); color: var(--cream); }
+
+  /* CUSTOM CURSOR */
+  .cursor-dot, .cursor-ring {
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    border-radius: 50%;
+    transition: transform 0.15s var(--ease);
+    mix-blend-mode: difference;
+  }
+  .cursor-dot {
+    width: 6px; height: 6px;
+    background: var(--brass-l);
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--brass-l);
+    transition: transform 0.4s var(--ease-out), width 0.3s var(--ease), height 0.3s var(--ease);
+  }
+  .cursor-ring.hover {
+    width: 64px; height: 64px;
+    background: rgba(176, 141, 87, 0.15);
+    border-color: transparent;
+  }
+  @media (max-width: 900px) {
+    body { cursor: auto; }
+    .cursor-dot, .cursor-ring { display: none; }
+  }
+
+  /* SCROLL PROGRESS */
+  .scroll-progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    width: 0%;
+    background: var(--brass);
+    z-index: 1000;
+    transition: width 0.1s linear;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(250, 246, 240, 0.7);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    padding: 10px 12px 10px 24px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    z-index: 100;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.4s var(--ease);
+  }
+  [data-theme="dark"] nav { background: rgba(26, 19, 32, 0.7); }
+  .nav-brand {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 18px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .nav-brand span { color: var(--brass); }
+  .nav-links {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: color 0.3s var(--ease);
+    position: relative;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--brass);
+    transition: width 0.3s var(--ease);
+  }
+  .nav-links a:hover::after { width: 100%; }
+  .theme-toggle {
+    width: 36px; height: 36px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--cream);
+    cursor: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s var(--ease);
+    color: var(--ink);
+  }
+  .theme-toggle:hover { background: var(--aubergine); color: var(--cream); border-color: var(--aubergine); }
+  .theme-toggle svg { width: 16px; height: 16px; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 40px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+  }
+  .hero-bg::before, .hero-bg::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.5;
+  }
+  .hero-bg::before {
+    width: 500px; height: 500px;
+    background: var(--mist-d);
+    top: -100px; right: -100px;
+    animation: float 20s ease-in-out infinite;
+  }
+  .hero-bg::after {
+    width: 400px; height: 400px;
+    background: var(--brass-l);
+    bottom: -50px; left: -50px;
+    opacity: 0.25;
+    animation: float 25s ease-in-out infinite reverse;
+  }
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(40px, -30px); }
+  }
+  .hero-inner {
+    max-width: 1100px;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    background: var(--ivory);
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--aubergine);
+    letter-spacing: 0.04em;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: rise 0.8s var(--ease-out) 0.2s forwards;
+  }
+  .hero-tag .dot {
+    width: 6px; height: 6px;
+    background: var(--brass);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 var(--brass); }
+    50% { box-shadow: 0 0 0 6px transparent; }
+  }
+  h1.display {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(48px, 9vw, 116px);
+    line-height: 0.92;
+    font-weight: 400;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+  h1.display .accent {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--aubergine);
+    position: relative;
+  }
+  h1.display .accent::before {
+    content: '';
+    position: absolute;
+    bottom: 8px;
+    left: 0;
+    right: 0;
+    height: 12px;
+    background: var(--brass-l);
+    opacity: 0.4;
+    z-index: -1;
+  }
+  .hero-line { display: block; overflow: hidden; }
+  .hero-line span {
+    display: inline-block;
+    transform: translateY(110%);
+    animation: reveal 1s var(--ease-out) forwards;
+  }
+  .hero-line:nth-child(2) span { animation-delay: 0.15s; }
+  .hero-line:nth-child(3) span { animation-delay: 0.3s; }
+  @keyframes reveal {
+    to { transform: translateY(0); }
+  }
+  @keyframes rise {
+    to { opacity: 1; transform: translateY(0); }
+    from { opacity: 0; transform: translateY(20px); }
+  }
+  .hero-sub {
+    font-size: 19px;
+    color: var(--muted);
+    max-width: 580px;
+    margin: 32px 0 48px;
+    opacity: 0;
+    animation: rise 0.8s var(--ease-out) 0.6s forwards;
+  }
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: rise 0.8s var(--ease-out) 0.8s forwards;
+  }
+  .btn {
+    padding: 16px 28px;
+    border-radius: 100px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    border: none;
+    cursor: none;
+    transition: all 0.3s var(--ease);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary {
+    background: var(--aubergine-d);
+    color: var(--cream);
+  }
+  .btn-primary:hover {
+    background: var(--brass);
+    color: var(--aubergine-d);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--aubergine-l);
+  }
+  .btn-ghost:hover {
+    background: var(--aubergine);
+    color: var(--cream);
+    border-color: var(--aubergine);
+  }
+  .btn .arrow {
+    transition: transform 0.3s var(--ease);
+  }
+  .btn:hover .arrow { transform: translateX(4px); }
+
+  /* MARQUEE */
+  .marquee {
+    margin-top: 100px;
+    overflow: hidden;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 24px 0;
+    opacity: 0;
+    animation: rise 0.8s var(--ease-out) 1.2s forwards;
+  }
+  .marquee-track {
+    display: flex;
+    gap: 64px;
+    animation: scroll 30s linear infinite;
+    white-space: nowrap;
+  }
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  .marquee-item {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    color: var(--muted);
+    font-style: italic;
+    font-weight: 300;
+  }
+  .marquee-item .star {
+    color: var(--brass);
+    margin: 0 32px;
+    font-style: normal;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 120px 40px;
+    position: relative;
+  }
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--brass);
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+  .section-label::before {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--brass);
+  }
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 24px;
+    max-width: 800px;
+  }
+  .section-title em {
+    font-style: italic;
+    color: var(--aubergine);
+  }
+  .section-intro {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 640px;
+    margin-bottom: 64px;
+  }
+
+  /* ABOUT */
+  .about {
+    background: var(--ivory);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .about-card {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 40px;
+    position: sticky;
+    top: 120px;
+    transition: transform 0.5s var(--ease-out);
+  }
+  .about-card .id {
+    font-family: 'Fraunces', serif;
+    font-size: 60px;
+    font-weight: 500;
+    color: var(--aubergine);
+    line-height: 1;
+    margin-bottom: 24px;
+  }
+  .about-card .id em { font-style: italic; color: var(--brass); }
+  .about-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 32px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+  }
+  .about-meta div .label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .about-meta div .val {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .about-text p {
+    font-size: 18px;
+    color: var(--ink);
+    margin-bottom: 24px;
+    line-height: 1.7;
+  }
+  .about-text p:first-child {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    line-height: 1.4;
+    font-weight: 400;
+    color: var(--aubergine);
+  }
+  .about-text p strong { color: var(--brass-d); font-weight: 600; }
+
+  /* SKILLS PILLS */
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .pill {
+    padding: 8px 16px;
+    background: var(--mist);
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--aubergine);
+    transition: all 0.3s var(--ease);
+  }
+  .pill:hover {
+    background: var(--aubergine);
+    color: var(--cream);
+    transform: translateY(-2px);
+  }
+
+  /* STATS COUNTERS */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 80px;
+    padding: 40px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .stat-item .num {
+    font-family: 'Fraunces', serif;
+    font-size: 56px;
+    font-weight: 500;
+    color: var(--aubergine);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .stat-item .num em { font-style: italic; color: var(--brass); }
+  .stat-item .desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 12px;
+    line-height: 1.5;
+  }
+
+  /* PROJECTS */
+  .filters {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    padding: 10px 20px;
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    color: var(--muted);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: none;
+    transition: all 0.3s var(--ease);
+  }
+  .filter-btn:hover { color: var(--ink); border-color: var(--aubergine-l); }
+  .filter-btn.active {
+    background: var(--aubergine-d);
+    color: var(--cream);
+    border-color: var(--aubergine-d);
+  }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .project-card {
+    background: var(--ivory);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 36px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.5s var(--ease-out);
+    cursor: none;
+  }
+  .project-card.featured {
+    grid-column: span 2;
+    background: linear-gradient(135deg, var(--aubergine-d) 0%, var(--aubergine) 100%);
+    color: var(--cream);
+    border-color: transparent;
+  }
+  .project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow);
+  }
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    right: -40%;
+    width: 80%;
+    height: 80%;
+    background: radial-gradient(circle, var(--brass-l) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.5s var(--ease);
+  }
+  .project-card:hover::before { opacity: 0.15; }
+  .project-card.featured::before { opacity: 0.1; }
+  .project-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+  }
+  .project-tags {
+    display: flex;
+    gap: 8px;
+  }
+  .project-tags span {
+    padding: 4px 12px;
+    background: var(--mist);
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--aubergine);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .project-card.featured .project-tags span {
+    background: rgba(212, 183, 131, 0.2);
+    color: var(--brass-l);
+  }
+  .project-year {
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    color: var(--muted);
+    font-style: italic;
+  }
+  .project-card.featured .project-year { color: var(--brass-l); }
+  .project-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+  }
+  .project-card.featured h3 { font-size: 36px; color: var(--cream); }
+  .project-card h3 em { font-style: italic; color: var(--aubergine); }
+  .project-card.featured h3 em { color: var(--brass-l); }
+  .project-card p {
+    color: var(--muted);
+    margin-bottom: 24px;
+    font-size: 15px;
+    position: relative;
+    z-index: 1;
+  }
+  .project-card.featured p { color: var(--mist-d); }
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    position: relative;
+    z-index: 1;
+    transition: gap 0.3s var(--ease);
+  }
+  .project-card.featured .project-link { color: var(--brass-l); }
+  .project-card:hover .project-link { gap: 14px; }
+
+  /* EXPERTISE GRID */
+  .expertise {
+    background: var(--aubergine-d);
+    color: var(--cream);
+  }
+  .expertise .section-label { color: var(--brass-l); }
+  .expertise .section-label::before { background: var(--brass-l); }
+  .expertise .section-title { color: var(--cream); }
+  .expertise .section-title em { color: var(--brass-l); }
+  .expertise .section-intro { color: var(--mist-d); }
+  .expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .expertise-card {
+    padding: 32px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    transition: all 0.4s var(--ease-out);
+  }
+  .expertise-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-4px);
+    border-color: var(--brass);
+  }
+  .expertise-card .num {
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    color: var(--brass-l);
+    font-style: italic;
+    margin-bottom: 16px;
+  }
+  .expertise-card h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+  .expertise-card p {
+    color: var(--mist-d);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* TIMELINE */
+  .timeline {
+    position: relative;
+    padding-left: 40px;
+    margin-top: 40px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: var(--line);
+  }
+  .timeline-item {
+    position: relative;
+    padding-bottom: 48px;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -39px;
+    top: 8px;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: var(--cream);
+    border: 2px solid var(--brass);
+    transition: all 0.3s var(--ease);
+  }
+  .timeline-item:hover::before {
+    background: var(--brass);
+    transform: scale(1.2);
+  }
+  .timeline-item .date {
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    color: var(--brass-d);
+    font-style: italic;
+    margin-bottom: 6px;
+  }
+  .timeline-item h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .timeline-item .org {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+  .timeline-item p { color: var(--ink); font-size: 15px; max-width: 600px; }
+
+  /* CONTACT */
+  .contact {
+    text-align: center;
+    padding: 160px 40px;
+    background: var(--ivory);
+    border-top: 1px solid var(--line);
+  }
+  .contact h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(48px, 9vw, 96px);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+    margin-bottom: 40px;
+  }
+  .contact h2 em { font-style: italic; color: var(--aubergine); }
+  .contact-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 40px;
+    background: var(--aubergine-d);
+    color: var(--cream);
+    text-decoration: none;
+    border-radius: 100px;
+    font-size: 16px;
+    font-weight: 500;
+    transition: all 0.3s var(--ease);
+    margin-bottom: 60px;
+  }
+  .contact-cta:hover {
+    background: var(--brass);
+    color: var(--aubergine-d);
+    transform: scale(1.03);
+  }
+  .contact-links {
+    display: flex;
+    gap: 32px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 24px;
+  }
+  .contact-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    transition: color 0.3s var(--ease);
+    position: relative;
+  }
+  .contact-links a:hover { color: var(--aubergine); }
+  .contact-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--brass);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s var(--ease);
+  }
+  .contact-links a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--aubergine-d);
+    color: var(--mist-d);
+    padding: 40px;
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+  }
+  footer span { color: var(--brass-l); }
+
+  /* REVEAL ANIMATION */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { left: 20px; right: 20px; transform: none; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 24px 60px; }
+    section { padding: 80px 24px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .about-card { position: static; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card.featured { grid-column: span 1; }
+    .expertise-grid { grid-template-columns: 1fr; }
+    .stats-row { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+
+<!-- Scroll Progress -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- Nav -->
+<nav>
+  <span class="nav-brand">Priya<span>.</span></span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-tag"><span class="dot"></span> Available for AI Product roles · 2026</div>
+    <h1 class="display">
+      <span class="hero-line"><span>Building products</span></span>
+      <span class="hero-line"><span>where <em class="accent">AI feels human</em>,</span></span>
+      <span class="hero-line"><span>not algorithmic.</span></span>
+    </h1>
+    <p class="hero-sub">I'm Priya — an AI Product Manager and prompt engineer crafting consumer LLM experiences. I turn messy user signal into shipped product strategy, and write the prompts that make it work.</p>
+    <div class="hero-cta">
+      <a href="#work" class="btn btn-primary">View selected work <span class="arrow">→</span></a>
+      <a href="#contact" class="btn btn-ghost">Get in touch</a>
+    </div>
+
+    <div class="marquee">
+      <div class="marquee-track">
+        <span class="marquee-item">Prompt Engineering<span class="star">✦</span></span>
+        <span class="marquee-item">LLM Product Strategy<span class="star">✦</span></span>
+        <span class="marquee-item">Consumer AI<span class="star">✦</span></span>
+        <span class="marquee-item">Product Teardowns<span class="star">✦</span></span>
+        <span class="marquee-item">User Research<span class="star">✦</span></span>
+        <span class="marquee-item">A/B Testing<span class="star">✦</span></span>
+        <span class="marquee-item">Prompt Engineering<span class="star">✦</span></span>
+        <span class="marquee-item">LLM Product Strategy<span class="star">✦</span></span>
+        <span class="marquee-item">Consumer AI<span class="star">✦</span></span>
+        <span class="marquee-item">Product Teardowns<span class="star">✦</span></span>
+        <span class="marquee-item">User Research<span class="star">✦</span></span>
+        <span class="marquee-item">A/B Testing<span class="star">✦</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">About</span>
+      <h2 class="section-title">A product mind <em>fluent</em> in models and metrics.</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-card reveal">
+        <div class="id">P<em>•</em></div>
+        <div style="font-family: 'Fraunces', serif; font-size: 22px; font-weight: 500;">Priya</div>
+        <div style="color: var(--muted); font-size: 14px; margin-top: 4px;">AI Product Manager · Prompt Engineer</div>
+        <div class="about-meta">
+          <div><div class="label">Based in</div><div class="val">Bengaluru, IN</div></div>
+          <div><div class="label">Focus</div><div class="val">Consumer LLMs</div></div>
+          <div><div class="label">Experience</div><div class="val">3+ years</div></div>
+          <div><div class="label">Open to</div><div class="val">Remote & Hybrid</div></div>
+        </div>
+      </div>
+      <div class="about-text reveal">
+        <p>I sit at the seam between product thinking and prompt craft — translating fuzzy user needs into measurable AI behaviour.</p>
+        <p>My work blends three disciplines: <strong>product management</strong> (prioritisation, roadmaps, metrics), <strong>prompt engineering</strong> (chain-of-thought, role prompting, RAG patterns), and <strong>user research</strong> at scale, often using LLMs to mine signal from thousands of reviews and conversations.</p>
+        <p>I've audited consumer AI products across food delivery, fintech, and edtech. The pattern I keep finding: most teams ship the model but forget the experience. I help close that gap.</p>
+        <div class="pills">
+          <span class="pill">Prompt Engineering</span>
+          <span class="pill">LLM Evals</span>
+          <span class="pill">RAG Systems</span>
+          <span class="pill">Product Strategy</span>
+          <span class="pill">A/B Testing</span>
+          <span class="pill">User Research</span>
+          <span class="pill">Roadmapping</span>
+          <span class="pill">Competitive Analysis</span>
+          <span class="pill">Chain-of-Thought</span>
+          <span class="pill">Multimodal AI</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-row reveal">
+      <div class="stat-item">
+        <div class="num" data-target="500">0<em>+</em></div>
+        <div class="desc">User reviews analysed via prompt-engineered LLM pipelines</div>
+      </div>
+      <div class="stat-item">
+        <div class="num" data-target="12">0</div>
+        <div class="desc">AI feature audits across consumer tech verticals</div>
+      </div>
+      <div class="stat-item">
+        <div class="num" data-target="3">0</div>
+        <div class="desc">High-impact features identified for top apps</div>
+      </div>
+      <div class="stat-item">
+        <div class="num" data-target="25">0<em>%</em></div>
+        <div class="desc">Projected retention lift from proposed AI features</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">Selected Work</span>
+      <h2 class="section-title">Teardowns, audits, and <em>product briefs</em>.</h2>
+      <p class="section-intro">A curated set of AI product work — from competitive audits of India's most-used apps to original product strategy with measurable hypotheses.</p>
+    </div>
+
+    <div class="filters reveal">
+      <button class="filter-btn active" data-filter="all">All work</button>
+      <button class="filter-btn" data-filter="audit">AI Audits</button>
+      <button class="filter-btn" data-filter="prompt">Prompt Engineering</button>
+      <button class="filter-btn" data-filter="strategy">Product Strategy</button>
+    </div>
+
+    <div class="projects-grid">
+
+      <article class="project-card featured reveal" data-category="audit">
+        <div class="project-meta">
+          <div class="project-tags"><span>Featured</span><span>AI Audit</span></div>
+          <span class="project-year">2026</span>
+        </div>
+        <h3>Swiggy vs Zomato — <em>AI Feature Deep Dive</em></h3>
+        <p>A structured audit of India's two largest food delivery platforms. Mapped 12 AI surface areas, parsed 500+ user reviews using chain-of-thought prompts, and identified 3 high-impact AI features missing from both. Includes a 6-dimension scorecard and a 90-day pilot plan for the top recommendation.</p>
+        <a href="./swiggy_vs_zomato_ai_audit.html" class="project-link">Read the teardown →</a>
+      </article>
+
+      <article class="project-card reveal" data-category="prompt">
+        <div class="project-meta">
+          <div class="project-tags"><span>Prompt Engineering</span></div>
+          <span class="project-year">2025</span>
+        </div>
+        <h3>Review-to-Insight <em>Pipeline</em></h3>
+        <p>Built a multi-stage prompt pipeline that converts raw app reviews into structured PM insight. Uses role prompting, CoT extraction, and comparative scoring to surface AI failures vs UX failures.</p>
+        <a href="#" class="project-link">View case study →</a>
+      </article>
+
+      <article class="project-card reveal" data-category="strategy">
+        <div class="project-meta">
+          <div class="project-tags"><span>Product Strategy</span></div>
+          <span class="project-year">2025</span>
+        </div>
+        <h3>Conversational Ordering <em>Co-Pilot</em></h3>
+        <p>Original product brief for a voice-and-chat ordering agent. Includes user personas, prompt architecture, eval framework, and a phased rollout plan with measurable conversion targets.</p>
+        <a href="#" class="project-link">View brief →</a>
+      </article>
+
+      <article class="project-card reveal" data-category="audit">
+        <div class="project-meta">
+          <div class="project-tags"><span>AI Audit</span></div>
+          <span class="project-year">2025</span>
+        </div>
+        <h3>Fintech AI — <em>UX Trust Layer</em></h3>
+        <p>Comparative analysis of how three Indian fintech apps use AI for fraud detection and onboarding. Identified the trust deficit and proposed a transparency feature that explains model decisions in plain language.</p>
+        <a href="#" class="project-link">View audit →</a>
+      </article>
+
+      <article class="project-card reveal" data-category="prompt">
+        <div class="project-meta">
+          <div class="project-tags"><span>Prompt Engineering</span></div>
+          <span class="project-year">2025</span>
+        </div>
+        <h3>Eval Framework for <em>RAG Systems</em></h3>
+        <p>A lightweight eval framework for retrieval-augmented generation: faithfulness, answer relevance, and context precision — with prompt templates and a scoring rubric tuned for consumer use cases.</p>
+        <a href="#" class="project-link">View framework →</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section class="expertise" id="expertise">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">How I Work</span>
+      <h2 class="section-title">Six disciplines, <em>one product mindset</em>.</h2>
+      <p class="section-intro">I don't think of prompt engineering and product management as separate jobs — they're two ends of the same craft. Here's the toolkit.</p>
+    </div>
+    <div class="expertise-grid">
+      <div class="expertise-card reveal">
+        <div class="num">01 — Discovery</div>
+        <h4>Signal mining at scale</h4>
+        <p>Parsing thousands of reviews, transcripts, and tickets using LLM pipelines to extract structured product insight, not anecdote.</p>
+      </div>
+      <div class="expertise-card reveal">
+        <div class="num">02 — Prompting</div>
+        <h4>Chain-of-thought & role prompts</h4>
+        <p>Designing multi-turn prompts that get reliable, evaluable outputs from frontier models for production use cases.</p>
+      </div>
+      <div class="expertise-card reveal">
+        <div class="num">03 — Strategy</div>
+        <h4>Feature prioritisation</h4>
+        <p>Impact / effort / strategic-moat scoring with explicit, testable hypotheses for every shipped bet.</p>
+      </div>
+      <div class="expertise-card reveal">
+        <div class="num">04 — Evals</div>
+        <h4>LLM evaluation frameworks</h4>
+        <p>Building rubrics, golden sets, and offline benchmarks so AI quality is measurable before users feel it.</p>
+      </div>
+      <div class="expertise-card reveal">
+        <div class="num">05 — Experimentation</div>
+        <h4>A/B testing for AI surfaces</h4>
+        <p>Designing experiments that isolate model effects from UX effects — the trap most teams fall into.</p>
+      </div>
+      <div class="expertise-card reveal">
+        <div class="num">06 — Storytelling</div>
+        <h4>Product narratives</h4>
+        <p>Translating model behaviour into decks, briefs, and articles that move stakeholders and recruit talent.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="journey">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">Journey</span>
+      <h2 class="section-title">The path that <em>got me here</em>.</h2>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="date">2026 · Present</div>
+        <h4>AI Product Portfolio · Self-initiated</h4>
+        <div class="org">Independent Research</div>
+        <p>Building public product teardowns of India's largest consumer apps, focused on AI feature gaps and original strategy briefs.</p>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="date">2025</div>
+        <h4>Prompt Engineering Specialisation</h4>
+        <div class="org">DeepLearning.AI · Anthropic Cookbook</div>
+        <p>Deep training in chain-of-thought, role prompting, RAG, and LLM evaluation. Applied to real consumer audits.</p>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="date">2024</div>
+        <h4>Product Management Foundation</h4>
+        <div class="org">Consumer Tech</div>
+        <p>Worked across discovery, prioritisation, and experimentation for consumer-facing features. Learned what shipping AI in production actually looks like.</p>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="date">2023</div>
+        <h4>Started the AI rabbit hole</h4>
+        <div class="org">Self-directed</div>
+        <p>First prompt-engineered project; first realisation that AI product work is its own discipline, not a feature of "general PM".</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">Get in touch</span>
+      <h2>Let's build something <em>thoughtful</em>.</h2>
+      <a href="mailto:zenithmailbox.21@gmail.com" class="contact-cta">
+        zenithmailbox.21@gmail.com <span class="arrow">→</span>
+      </a>
+      <div class="contact-links">
+        <a href="#" target="_blank">LinkedIn</a>
+        <a href="#" target="_blank">Medium</a>
+        <a href="#" target="_blank">GitHub</a>
+        <a href="./swiggy_vs_zomato_ai_audit.html">Latest Teardown</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Designed and built by Priya · <span>Editorial Aubergine</span> · 2026
+</footer>
+
+<script>
+  /* CUSTOM CURSOR */
+  const dot = document.querySelector('.cursor-dot');
+  const ring = document.querySelector('.cursor-ring');
+  let mouseX = 0, mouseY = 0;
+  let ringX = 0, ringY = 0;
+  document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX; mouseY = e.clientY;
+    dot.style.transform = `translate(${mouseX - 3}px, ${mouseY - 3}px)`;
+  });
+  function animateRing() {
+    ringX += (mouseX - ringX) * 0.15;
+    ringY += (mouseY - ringY) * 0.15;
+    ring.style.transform = `translate(${ringX - 18}px, ${ringY - 18}px)`;
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+  document.querySelectorAll('a, button, .project-card, .pill, .expertise-card').forEach(el => {
+    el.addEventListener('mouseenter', () => ring.classList.add('hover'));
+    el.addEventListener('mouseleave', () => ring.classList.remove('hover'));
+  });
+
+  /* SCROLL PROGRESS */
+  const progress = document.getElementById('scrollProgress');
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY;
+    const height = document.body.scrollHeight - window.innerHeight;
+    progress.style.width = (scrolled / height * 100) + '%';
+  });
+
+  /* THEME TOGGLE */
+  const toggle = document.getElementById('themeToggle');
+  toggle.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme');
+    document.documentElement.setAttribute('data-theme', current === 'dark' ? 'light' : 'dark');
+  });
+
+  /* SCROLL REVEAL */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  /* STAT COUNTERS */
+  const statObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.dataset.target);
+        const suffix = el.querySelector('em') ? el.querySelector('em').outerHTML : '';
+        let current = 0;
+        const step = Math.max(1, Math.ceil(target / 50));
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) {
+            current = target;
+            clearInterval(timer);
+          }
+          el.innerHTML = current + suffix;
+        }, 30);
+        statObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.stat-item .num').forEach(el => statObserver.observe(el));
+
+  /* PROJECT FILTERS */
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const projects = document.querySelectorAll('.project-card');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      projects.forEach(p => {
+        if (filter === 'all' || p.dataset.category === filter) {
+          p.style.display = '';
+          requestAnimationFrame(() => {
+            p.style.opacity = '1';
+            p.style.transform = 'translateY(0)';
+          });
+        } else {
+          p.style.opacity = '0';
+          p.style.transform = 'translateY(20px)';
+          setTimeout(() => { p.style.display = 'none'; }, 300);
+        }
+      });
+    });
+  });
+
+  /* PROJECT CARD TILT */
+  document.querySelectorAll('.project-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const cx = rect.width / 2;
+      const cy = rect.height / 2;
+      const rx = (y - cy) / cy * -3;
+      const ry = (x - cx) / cx * 3;
+      card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-6px)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
+</script>
+
+</body>
+</html>
